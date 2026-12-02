@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Progress Hub</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#17233c;--muted:#718096;--line:#e7ebf3;--blue:#4969df;--blue2:#eaf0ff;--green:#1c9b72;--green2:#e7f7f0;--orange:#e89a38;--purple:#8664d8;--shadow:0 8px 28px rgba(26,43,82,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650}button.secondary{background:#eef1f8;color:var(--ink)}button.danger{background:#fff0f0;color:#b83b45}button.small{padding:6px 9px;font-size:12px}.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:#17233c;color:#fff;padding:25px 16px;position:sticky;top:0;height:100vh}.brand{font-size:20px;font-weight:800;letter-spacing:-.5px;padding:5px 10px 26px}.brand span{color:#9db3ff}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#c7d0e4;text-align:left;font-weight:600;padding:12px}.nav button.active,.nav button:hover{background:#2b3a5d;color:#fff}.side-note{position:absolute;bottom:22px;left:24px;right:24px;color:#aebbd3;font-size:12px}.main{padding:30px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}.top h1{margin:3px 0;font-size:28px;letter-spacing:-.8px}.sub{color:var(--muted);margin:0}.date{color:var(--muted);font-size:13px}.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.stat-label{font-size:13px;color:var(--muted)}.stat-value{font-size:29px;font-weight:800;margin:6px 0 2px}.stat-foot{font-size:12px;color:var(--muted)}.two{grid-template-columns:1.2fr .8fr}.three{grid-template-columns:repeat(3,1fr)}h2{font-size:17px;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.progress{height:9px;background:#edf0f6;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#5575e8,#7b91f0);border-radius:99px}.course-progress{margin:13px 0}.course-progress .row{font-size:13px;margin-bottom:6px}.list{display:grid;gap:10px}.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item input[type=checkbox]{width:17px;height:17px;accent-color:var(--green)}.item-main{flex:1}.item-main strong{display:block;font-size:14px}.item-main small{color:var(--muted)}.pill{font-size:11px;border-radius:99px;padding:4px 8px;background:var(--blue2);color:var(--blue);font-weight:700}.pill.green{background:var(--green2);color:var(--green)}.pill.orange{background:#fff4e6;color:#b87518}.formrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.field{display:grid;gap:5px;flex:1;min-width:120px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#8da2f1;box-shadow:0 0 0 3px #edf1ff}.section-head{margin:5px 0 16px}.section-head h2{font-size:21px;margin-bottom:3px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}.habit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.habit{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center}.habit input{accent-color:var(--green);width:18px;height:18px}.habit span{font-size:13px;font-weight:650}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #d9dfeb;border-radius:12px}.barline{display:flex;align-items:center;gap:10px;margin:12px 0}.barline label{width:125px;font-size:13px}.barline .progress{flex:1}.barline b{font-size:12px;width:35px;text-align:right}.notice{background:#f0f5ff;border:1px solid #dce6ff;color:#435b9c;padding:12px;border-radius:12px;font-size:13px}.footer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.calendar-note{font-size:12px;color:var(--muted)}.checkline{display:flex;gap:8px;align-items:center}.checkline input{accent-color:var(--green)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:12px}.brand{padding:4px 8px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.side-note{display:none}.main{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}}
+@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.top h1{font-size:24px}.stats{gap:10px}.card{padding:14px}.stat-value{font-size:24px}.habit-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">My <span>Progress</span> Hub</div>
+  <nav class="nav">
+    <button class="active" data-page="overview">▦ &nbsp; Overview</button>
+    <button data-page="learning">▤ &nbsp; Learning</button>
+    <button data-page="tasks">☑ &nbsp; Daily Tasks</button>
+    <button data-page="habits">◷ &nbsp; Habits & Lifestyle</button>
+    <button data-page="review">▥ &nbsp; Progress Reports</button>
+    <button data-page="settings">⚙ &nbsp; Backup & Settings</button>
+  </nav>
+  <div class="side-note">Small steps every day add up.<br>Keep learning. Keep moving.</div>
+</aside>
+<main class="main">
+<header class="top">
+ <div><div class="eyebrow">Your personal workspace</div><h1 id="pageTitle">Good day. Let's make progress.</h1><p class="sub">One place for courses, daily work and healthy routines.</p></div>
+ <div class="date" id="todayLabel"></div>
+</header>
+
+<section class="page active" id="overview">
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">Active courses</div><div class="stat-value" id="statCourses">0</div><div class="stat-foot">Courses you are learning</div></div>
+  <div class="card"><div class="stat-label">Learning progress</div><div class="stat-value" id="statLearning">0%</div><div class="stat-foot">Average course completion</div></div>
+  <div class="card"><div class="stat-label">Tasks completed today</div><div class="stat-value" id="statTasks">0/0</div><div class="stat-foot">Your daily checklist</div></div>
+  <div class="card"><div class="stat-label">Habits completed today</div><div class="stat-value" id="statHabits">0/0</div><div class="stat-foot">Positive habits checked off</div></div>
+ </div>
+ <div class="grid two">
+  <div class="card"><div class="row"><h2>Course progress</h2><button class="small" onclick="showPage('learning')">View courses</button></div><div id="overviewCourses"></div></div>
+  <div class="card"><h2>Today's focus</h2><div id="overviewTasks"></div><div class="footer-actions"><button onclick="showPage('tasks')">Open task list</button></div></div>
+ </div>
+ <div class="grid two" style="margin-top:16px">
+  <div class="card"><h2>Daily wellbeing</h2><div id="overviewWellbeing"></div></div>
+  <div class="card"><h2>Quick reminder</h2><p class="muted" style="font-size:14px">Track honestly, not perfectly. A missed day is information—not failure. Make a small adjustment and continue.</p><div class="notice">Tip: Update your tasks and habits once in the evening. Your dashboard will calculate the progress for you.</div></div>
+ </div>
+</section>
+
+<section class="page" id="learning">
+ <div class="section-head"><h2>Learning tracker</h2><p class="sub">Add courses, break them into modules, and mark lessons as complete.</p></div>
+ <div class="card">
+  <h2>Add a course</h2>
+  <div class="formrow"><div class="field"><label>Course / skill name</label><input id="courseName" placeholder="e.g. Networking, Python, English"></div><div class="field"><label>Category</label><select id="courseCategory"><option>University</option><option>Programming</option><option>Career Skill</option><option>Language</option><option>Personal Learning</option><option>Other</option></select></div><div class="field"><label>Target date (optional)</label><input id="courseDate" type="date"></div><button onclick="addCourse()" style="align-self:end">+ Add course</button></div>
+ </div>
+ <div id="courseList" class="grid" style="margin-top:16px"></div>
+</section>
+
+<section class="page" id="tasks">
+ <div class="section-head"><h2>Daily task manager</h2><p class="sub">Write down what you need to do today. Tick it when finished.</p></div>
+ <div class="card">
+  <h2>Add a task</h2>
+  <div class="formrow"><div class="field"><label>Task name</label><input id="taskName" placeholder="e.g. Revise chapter 2"></div><div class="field"><label>Priority</label><select id="taskPriority"><option>High</option><option selected>Medium</option><option>Low</option></select></div><div class="field"><label>Time (optional)</label><input id="taskTime" type="time"></div><button style="align-self:end" onclick="addTask()">+ Add task</button></div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="row"><h2>Today's checklist</h2><span class="pill" id="taskCount">0 tasks</span></div><div id="taskList"></div></div>
+</section>
+
+<section class="page" id="habits">
+ <div class="section-head"><h2>Habits & lifestyle</h2><p class="sub">Record daily routines and notice patterns over time.</p></div>
+ <div class="grid two">
+  <div class="card">
+   <h2>Daily wellbeing log</h2>
+   <div class="formrow"><div class="field"><label>Sleep (hours)</label><input id="sleepHours" type="number" min="0" max="24" step=".5" placeholder="e.g. 8"></div><div class="field"><label>Study / learning (hours)</label><input id="studyHours" type="number" min="0" max="24" step=".5" placeholder="e.g. 2"></div></div>
+   <div class="formrow"><div class="field"><label>Water (glasses)</label><input id="waterCount" type="number" min="0" max="40" placeholder="e.g. 6"></div><div class="field"><label>Exercise / movement (minutes)</label><input id="exerciseMins" type="number" min="0" max="600" placeholder="e.g. 20"></div></div>
+   <div class="checkline" style="margin:12px 0"><input id="smokeFree" type="checkbox"><label for="smokeFree"><strong>Smoke-free today</strong> — mark this if you did not smoke today.</label></div>
+   <div class="field"><label>Daily note (optional)</label><textarea id="wellbeingNote" rows="2" placeholder="How did today go? Any patterns or triggers you noticed?"></textarea></div>
+   <div class="footer-actions"><button onclick="saveWellbeing()">Save today's log</button></div>
+   <p class="calendar-note">This tracker focuses on smoke-free progress. If stopping feels difficult, support from a trusted adult or health professional can help.</p>
+  </div>
+  <div class="card">
+   <h2>Daily habits</h2>
+   <p class="muted" style="font-size:13px">Tick the habits you completed today.</p>
+   <div id="habitChecks" class="habit-grid"></div>
+   <div class="formrow"><div class="field"><label>Add a habit</label><input id="newHabit" placeholder="e.g. Read 10 pages"></div><button onclick="addHabit()" style="align-self:end">+ Add</button></div>
+   <div class="footer-actions"><button class="secondary" onclick="resetTodayHabits()">Clear today's checks</button></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Today's wellbeing summary</h2><div id="wellbeingSummary"></div></div>
+</section>
+
+<section class="page" id="review">
+ <div class="section-head"><h2>Progress reports</h2><p class="sub">A simple view of your learning, tasks and daily routines.</p></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">Total lessons completed</div><div class="stat-value" id="reportLessons">0</div></div>
+  <div class="card"><div class="stat-label">Tasks completed today</div><div class="stat-value" id="reportTasks">0</div></div>
+  <div class="card"><div class="stat-label">Smoke-free days recorded</div><div class="stat-value" id="reportSmoke">0</div></div>
+  <div class="card"><div class="stat-label">Wellbeing logs saved</div><div class="stat-value" id="reportLogs">0</div></div>
+ </div>
+ <div class="grid two">
+  <div class="card"><h2>Course completion</h2><div id="reportCourses"></div></div>
+  <div class="card"><h2>Latest wellbeing logs</h2><div id="reportWellbeing"></div></div>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <div class="section-head"><h2>Backup & settings</h2><p class="sub">Your data is stored in this browser on this device.</p></div>
+ <div class="card">
+  <h2>Back up your data</h2><p class="muted">Download a backup file so you can keep your progress safe or move it to another browser.</p>
+  <div class="footer-actions"><button onclick="exportData()">Download backup (JSON)</button><label class="secondary" style="padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:650"><input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)">Import backup</label></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h2>Data & privacy</h2><p class="muted">This is a local, single-user web app. Your entries stay in your browser storage; they are not sent to a server. Clearing browser data may erase them, so export backups regularly.</p>
+  <button class="danger" onclick="clearAll()">Delete all tracker data</button>
+ </div>
+</section>
+</main>
+</div>
+<script>
+const KEY='myProgressHub_v1';
+const today=()=>new Date().toLocaleDateString('en-CA');
+const defaultData=()=>({courses:[],tasks:{},habits:['Read','Exercise / walk','Drink enough water','Plan tomorrow','Smoke-free day'],habitChecks:{},wellbeing:{},});
+let data=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||defaultData()}catch(e){return defaultData()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const titles={overview:"Good day. Let's make progress.",learning:"Your learning journey",tasks:"Plan your day",habits:"Take care of your routines",review:"See how far you've come",settings:"Your data & settings"};document.getElementById('pageTitle').textContent=titles[id]||'My Progress Hub'}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function addCourse(){let name=document.getElementById('courseName').value.trim();if(!name)return alert('Please enter a course name.');data.courses.push({id:Date.now(),name,category:document.getElementById('courseCategory').value,target:document.getElementById('courseDate').value,modules:[]});document.getElementById('courseName').value='';save()}
+function addModule(id){let name=prompt('Enter a module or topic name:');if(!name||!name.trim())return;let c=data.courses.find(x=>x.id===id);c.modules.push({id:Date.now(),name:name.trim(),lessons:[]});save()}
+function addLesson(cid,mid){let name=prompt('Enter lesson or subtopic name:');if(!name||!name.trim())return;let m=data.courses.find(x=>x.id===cid).modules.find(x=>x.id===mid);m.lessons.push({id:Date.now(),name:name.trim(),done:false});save()}
+function toggleLesson(cid,mid,lid,checked){let l=data.courses.find(x=>x.id===cid).modules.find(x=>x.id===mid).lessons.find(x=>x.id===lid);l.done=checked;save()}
+function deleteCourse(id){if(confirm('Delete this course and its progress?')){data.courses=data.courses.filter(c=>c.id!==id);save()}}
+function deleteModule(cid,mid){if(confirm('Delete this module?')){let c=data.courses.find(x=>x.id===cid);c.modules=c.modules.filter(m=>m.id!==mid);save()}}
+function courseStats(c){let all=c.modules.flatMap(m=>m.lessons);return {total:all.length,done:all.filter(l=>l.done).length,pct:all.length?Math.round(all.filter(l=>l.done).length/all.length*100):0}}
+function addTask(){let name=document.getElementById('taskName').value.trim();if(!name)return alert('Please enter a task.');let d=today();data.tasks[d]??=[];data.tasks[d].push({id:Date.now(),name,priority:document.getElementById('taskPriority').value,time:document.getElementById('taskTime').value,done:false});document.getElementById('taskName').value='';document.getElementById('taskTime').value='';save()}
+function toggleTask(id,checked){let t=(data.tasks[today()]||[]).find(x=>x.id===id);if(t)t.done=checked;save()}
+function deleteTask(id){data.tasks[today()]=(data.tasks[today()]||[]).filter(x=>x.id!==id);save()}
+function addHabit(){let v=document.getElementById('newHabit').value.trim();if(!v)return;if(data.habits.includes(v))return alert('That habit is already on your list.');data.habits.push(v);document.getElementById('newHabit').value='';save()}
+function toggleHabit(name,checked){data.habitChecks[today()]??={};data.habitChecks[today()][name]=checked;save()}
+function resetTodayHabits(){if(confirm("Clear today's habit checks?")){data.habitChecks[today()]={};save()}}
+function saveWellbeing(){let d=today();data.wellbeing[d]={sleep:val('sleepHours'),study:val('studyHours'),water:val('waterCount'),exercise:val('exerciseMins'),smokeFree:document.getElementById('smokeFree').checked,note:document.getElementById('wellbeingNote').value};save();alert("Today's wellbeing log saved.")}
+function val(id){let x=document.getElementById(id).value;return x===''?null:Number(x)}
+function renderCourses(){let el=document.getElementById('courseList');if(!data.courses.length){el.innerHTML='<div class="empty">No courses yet. Add your first course above to begin tracking.</div>';return}el.innerHTML=data.courses.map(c=>{let s=courseStats(c);return `<div class="card"><div class="row"><div><h2 style="margin-bottom:3px">${esc(c.name)}</h2><span class="pill">${esc(c.category)}</span> ${c.target?`<span class="calendar-note">Target: ${esc(c.target)}</span>`:''}</div><button class="danger small" onclick="deleteCourse(${c.id})">Delete course</button></div><div class="course-progress"><div class="row"><span>${s.done} of ${s.total} lessons completed</span><b>${s.pct}%</b></div><div class="progress"><span style="width:${s.pct}%"></span></div></div><div style="margin-top:12px">${c.modules.length?c.modules.map(m=>{let done=m.lessons.filter(l=>l.done).length;return `<div style="padding:12px 0;border-top:1px solid var(--line)"><div class="row"><strong>${esc(m.name)}</strong><div><span class="calendar-note">${done}/${m.lessons.length} lessons</span> <button class="small secondary" onclick="addLesson(${c.id},${m.id})">+ Lesson</button> <button class="small danger" onclick="deleteModule(${c.id},${m.id})">×</button></div></div>${m.lessons.length?m.lessons.map(l=>`<div class="item"><input type="checkbox" ${l.done?'checked':''} onchange="toggleLesson(${c.id},${m.id},${l.id},this.checked)"><div class="item-main"><strong style="${l.done?'text-decoration:line-through;color:#8994a8':''}">${esc(l.name)}</strong></div><span class="pill ${l.done?'green':''}">${l.done?'Done':'To learn'}</span></div>`).join(''):'<p class="calendar-note">No lessons added yet.</p>'}</div>`}).join(''):'<div class="empty">No modules yet. Add topics or chapters to measure your progress.</div>'}</div><div class="footer-actions"><button class="secondary" onclick="addModule(${c.id})">+ Add module / chapter</button></div></div>`}).join('')}
+function renderTasks(){let ts=data.tasks[today()]||[];document.getElementById('taskCount').textContent=ts.filter(t=>t.done).length+'/'+ts.length+' done';let el=document.getElementById('taskList');el.innerHTML=ts.length?ts.map(t=>`<div class="item"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id},this.checked)"><div class="item-main"><strong style="${t.done?'text-decoration:line-through;color:#8994a8':''}">${esc(t.name)}</strong><small>${t.time?esc(t.time)+' · ':''}${esc(t.priority)} priority</small></div><span class="pill ${t.priority==='High'?'orange':''}">${esc(t.priority)}</span><button class="danger small" onclick="deleteTask(${t.id})">Delete</button></div>`).join(''):'<div class="empty">No tasks added for today. Add one above.</div>'}
+function renderHabits(){let checks=data.habitChecks[today()]||{};document.getElementById('habitChecks').innerHTML=data.habits.map(h=>`<label class="habit"><input type="checkbox" ${checks[h]?'checked':''} onchange="toggleHabit('${esc(h).replace(/'/g,"&#39;")}',this.checked)"><span>${esc(h)}</span></label>`).join('');let w=data.wellbeing[today()]||{};['sleepHours','studyHours','waterCount','exerciseMins'].forEach((id,i)=>{let k=['sleep','study','water','exercise'][i];document.getElementById(id).value=w[k]??''});document.getElementById('smokeFree').checked=!!w.smokeFree;document.getElementById('wellbeingNote').value=w.note||'';document.getElementById('wellbeingSummary').innerHTML=`<div class="grid three"><div><div class="stat-label">Sleep</div><strong>${w.sleep??'—'} ${w.sleep==null?'':'hours'}</strong></div><div><div class="stat-label">Study</div><strong>${w.study??'—'} ${w.study==null?'':'hours'}</strong></div><div><div class="stat-label">Exercise</div><strong>${w.exercise??'—'} ${w.exercise==null?'':'minutes'}</strong></div></div><p class="muted" style="font-size:13px;margin-bottom:0">${w.smokeFree?'Smoke-free day recorded. Keep building supportive routines.':'Smoke-free progress has not been checked for today.'}</p>`}
+function renderOverview(){let cs=data.courses,allLessons=cs.flatMap(c=>c.modules.flatMap(m=>m.lessons)),done=allLessons.filter(l=>l.done).length,ts=data.tasks[today()]||[],hc=data.habitChecks[today()]||{},hd=Object.values(hc).filter(Boolean).length;document.getElementById('statCourses').textContent=cs.length;document.getElementById('statLearning').textContent=allLessons.length?Math.round(done/allLessons.length*100)+'%':'0%';document.getElementById('statTasks').textContent=ts.filter(t=>t.done).length+'/'+ts.length;document.getElementById('statHabits').textContent=hd+'/'+data.habits.length;document.getElementById('overviewCourses').innerHTML=cs.length?cs.slice(0,5).map(c=>{let s=courseStats(c);return `<div class="course-progress"><div class="row"><span>${esc(c.name)}</span><b>${s.pct}%</b></div><div class="progress"><span style="width:${s.pct}%"></span></div></div>`}).join(''):'<div class="empty">Your courses will appear here.</div>';document.getElementById('overviewTasks').innerHTML=ts.length?ts.slice(0,5).map(t=>`<div class="item"><span class="pill ${t.done?'green':''}">${t.done?'Done':'To do'}</span><div class="item-main"><strong>${esc(t.name)}</strong><small>${esc(t.priority)} priority</small></div></div>`).join(''):'<p class="muted">No tasks planned for today.</p>';let w=data.wellbeing[today()]||{};document.getElementById('overviewWellbeing').innerHTML=`<div class="row"><span class="muted">Sleep</span><strong>${w.sleep??'—'} ${w.sleep==null?'':'hrs'}</strong></div><div class="row" style="margin-top:10px"><span class="muted">Study time</span><strong>${w.study??'—'} ${w.study==null?'':'hrs'}</strong></div><div class="row" style="margin-top:10px"><span class="muted">Smoke-free today</span><strong>${w.smokeFree?'Yes ✓':'Not checked'}</strong></div>`}
+function renderReports(){let cs=data.courses,less=cs.flatMap(c=>c.modules.flatMap(m=>m.lessons));document.getElementById('reportLessons').textContent=less.filter(l=>l.done).length;document.getElementById('reportTasks').textContent=(data.tasks[today()]||[]).filter(t=>t.done).length;let logs=Object.values(data.wellbeing);document.getElementById('reportSmoke').textContent=logs.filter(x=>x.smokeFree).length;document.getElementById('reportLogs').textContent=logs.length;document.getElementById('reportCourses').innerHTML=cs.length?cs.map(c=>{let s=courseStats(c);return `<div class="barline"><label>${esc(c.name)}</label><div class="progress"><span style="width:${s.pct}%"></span></div><b>${s.pct}%</b></div>`}).join(''):'<p class="muted">Add courses to see your report.</p>';let entries=Object.entries(data.wellbeing).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7);document.getElementById('reportWellbeing').innerHTML=entries.length?entries.map(([d,w])=>`<div class="item"><div class="item-main"><strong>${esc(d)}</strong><small>Sleep: ${w.sleep??'—'}h · Study: ${w.study??'—'}h</small></div><span class="pill ${w.smokeFree?'green':''}">${w.smokeFree?'Smoke-free':'Not checked'}</span></div>`).join(''):'<p class="muted">Your saved daily logs will appear here.</p>'}
+function renderAll(){renderCourses();renderTasks();renderHabits();renderOverview();renderReports()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-progress-hub-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.courses||!x.tasks||!x.habits)throw Error();data=x;save();alert('Backup imported successfully.')}catch(err){alert('This backup file is not valid.')}};r.readAsText(f);e.target.value=''}
+function clearAll(){if(confirm('This will permanently remove all courses, tasks and logs saved in this browser. Continue?')){data=defaultData();save()}}
+document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+renderAll();
+</script>
+</body>
+</html>
